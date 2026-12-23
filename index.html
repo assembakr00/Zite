@@ -10,6 +10,28 @@
 
 <body>
 
+<section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-card" id="welcome-choice">
+        <p>Welcome to Zite</p>
+        <h1 id="welcome-title">How do you want to explore?</h1>
+        <p>Guess a few things about me, or skip straight to my site.</p>
+        <div class="welcome-buttons">
+            <button class="welcome-button" id="play-game" type="button">Try the guessing game</button>
+            <button class="welcome-button secondary" id="skip-welcome" type="button">Skip to my site</button>
+        </div>
+    </div>
+
+    <div class="welcome-card" id="game-coming-soon" hidden>
+        <h1>The guessing game is coming next!</h1>
+        <p>You can skip ahead and explore my site for now.</p>
+        <div class="welcome-buttons">
+            <button class="welcome-button" id="back-to-welcome" type="button">Go back</button>
+            <button class="welcome-button secondary" id="skip-welcome-game" type="button">Skip to my site</button>
+        </div>
+    </div>
+</section>
+
+<div id="site-content">
 <header class="hero-banner">
 
     <button class="menu-button" id="menu-toggle" type="button">
@@ -211,6 +233,7 @@
         <span>Made with <i>Brains</i> by <b>assembakr00</b></span>
     </p>
 </footer>
+</div>
 
 <script src="main.js"></script>
 

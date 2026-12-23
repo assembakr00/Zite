@@ -65,6 +65,63 @@
     color: var(--text);
 }
 
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    margin: 0;
+    background-color: var(--background-color);
+}
+
+.welcome-card {
+    width: min(100%, 560px);
+    box-sizing: border-box;
+    padding: 32px;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    background-color: var(--surface-color);
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.welcome-card[hidden] {
+    display: none;
+}
+
+.welcome-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.welcome-button {
+    padding: 10px 16px;
+    border: 2px solid var(--button-border);
+    border-radius: 7px;
+    background-color: var(--button-background);
+    color: var(--button-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.welcome-button:hover {
+    background-color: var(--button-hover);
+    color: var(--button-hover-text);
+}
+
+.welcome-button.secondary {
+    background-color: transparent;
+}
+
+.welcome-screen[hidden] {
+    display: none;
+}
+
 
  h1,
  h2,

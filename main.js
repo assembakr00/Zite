@@ -1,5 +1,31 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const welcomeScreen = document.getElementById("welcome-screen");
+const siteContent = document.getElementById("site-content");
+const welcomeChoice = document.getElementById("welcome-choice");
+const gameComingSoon = document.getElementById("game-coming-soon");
+
+welcomeScreen.hidden = false;
+siteContent.inert = true;
+
+function skipWelcome() {
+    welcomeScreen.hidden = true;
+    siteContent.inert = false;
+}
+
+document.getElementById("skip-welcome").addEventListener("click", skipWelcome);
+document.getElementById("skip-welcome-game").addEventListener("click", skipWelcome);
+
+document.getElementById("play-game").addEventListener("click", () => {
+    welcomeChoice.hidden = true;
+    gameComingSoon.hidden = false;
+});
+
+document.getElementById("back-to-welcome").addEventListener("click", () => {
+    gameComingSoon.hidden = true;
+    welcomeChoice.hidden = false;
+});
+
 const themebutton = document.getElementById("theme-toggle")
 const themeIcon = themebutton.querySelector("img");
 const htmlElement = document.documentElement;

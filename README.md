@@ -19,7 +19,6 @@ This project acts as a digital home base (snazzy wording i know :D) for my work 
 - long-term goals and personal interests
 - links to GitHub, Boot.dev, X/Twitter, and itch.io
 
-
 ## Notes
 
 This project is a personal portfolio and learning one, so It is designed to be easy to maintain and expand as new projects, skills, and interests are added over time.
