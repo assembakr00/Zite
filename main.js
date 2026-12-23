@@ -11,7 +11,7 @@ themebutton.addEventListener("click", () => {
 
     htmlElement.setAttribute("data-theme", nextTheme);
     themebutton.setAttribute("aria-label", `Switch to ${nextTheme === "light" ? "dark" : "light"} theme`);
-    themeIcon.src = nextTheme === "light" ? "Sun.png" : "Moon.png";
+    themeIcon.src = nextTheme === "light" ? "art/Sun.png" : "art/Moon.png";
     themeIcon.alt = nextTheme === "light" ? "Sun" : "Moon";
 
 });
