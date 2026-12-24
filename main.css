@@ -295,10 +295,17 @@ a:focus-visible {
 
 
 
-.theme-button {
+.top-buttons {
+    position: fixed;
     top: 14px;
     right: 14px;
-    position: fixed;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-button {
     background-color: var(--accent);
     color: var(--text);
     border: none;
@@ -318,6 +325,36 @@ a:focus-visible {
     height: 24px;
     object-fit: contain;
     vertical-align: middle;
+}
+
+.best-projects-button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 5px;
+    background-color: var(--accent);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.best-projects-button:hover {
+    background-color: var(--accent-hover);
+}
+
+.best-projects-page {
+    display: grid;
+    min-height: calc(100vh - 40px);
+    margin: 0;
+    place-items: center;
+}
+
+.best-projects-page[hidden] {
+    display: none;
+}
+
+.coming-soon {
+    margin: 0;
+    text-align: center;
 }
 
 

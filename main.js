@@ -2,6 +2,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const welcomeScreen = document.getElementById("welcome-screen");
 const siteContent = document.getElementById("site-content");
+const bestProjectsPage = document.getElementById("best-projects");
+const bestProjectsButton = document.getElementById("best-projects-toggle");
 const welcomeChoice = document.getElementById("welcome-choice");
 const guessGame = document.getElementById("guess-game");
 const quizResult = document.getElementById("quiz-result");
@@ -68,6 +70,14 @@ function skipWelcome() {
     welcomeScreen.hidden = true;
     siteContent.inert = false;
 }
+
+bestProjectsButton.addEventListener("click", () => {
+    const showProjects = bestProjectsPage.hidden;
+    bestProjectsPage.hidden = !showProjects;
+    siteContent.hidden = showProjects;
+    bestProjectsButton.textContent = showProjects ? "Back to site" : "Best Projects";
+    bestProjectsButton.setAttribute("aria-expanded", showProjects);
+});
 
 function showQuestion() {
     const question = questions[questionIndex];
