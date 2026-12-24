@@ -21,12 +21,19 @@
         </div>
     </div>
 
-    <div class="welcome-card" id="game-coming-soon" hidden>
-        <h1>The guessing game is coming next!</h1>
-        <p>You can skip ahead and explore my site for now.</p>
+    <div class="welcome-card" id="guess-game" hidden>
+        <p>Question <span id="question-number">1</span> of 7</p>
+        <h1 id="quiz-question"></h1>
+        <div class="quiz-answers" id="quiz-answers"></div>
+        <form id="quiz-answer-form" hidden>
+            <label for="typed-answer">Your answer</label>
+            <input id="typed-answer" type="text" required>
+            <button class="welcome-button" type="submit">Check answer</button>
+        </form>
+        <p id="answer-feedback" aria-live="polite"></p>
         <div class="welcome-buttons">
-            <button class="welcome-button" id="back-to-welcome" type="button">Go back</button>
-            <button class="welcome-button secondary" id="skip-welcome-game" type="button">Skip to my site</button>
+            <button class="welcome-button" id="next-question" type="button" hidden>Next question</button>
+            <button class="welcome-button secondary" id="back-to-welcome" type="button">Back to welcome</button>
         </div>
     </div>
 </section>

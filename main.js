@@ -3,27 +3,142 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const welcomeScreen = document.getElementById("welcome-screen");
 const siteContent = document.getElementById("site-content");
 const welcomeChoice = document.getElementById("welcome-choice");
-const gameComingSoon = document.getElementById("game-coming-soon");
+const guessGame = document.getElementById("guess-game");
+const quizQuestion = document.getElementById("quiz-question");
+const questionNumber = document.getElementById("question-number");
+const quizAnswers = document.getElementById("quiz-answers");
+const quizAnswerForm = document.getElementById("quiz-answer-form");
+const typedAnswer = document.getElementById("typed-answer");
+const answerFeedback = document.getElementById("answer-feedback");
+const nextQuestion = document.getElementById("next-question");
+
+const questions = [
+    {
+        question: "Which tools did I use to build this website?",
+        type: "choice",
+        options: ["HTML, CSS, and JavaScript", "React and Tailwind", "Python and Flask"],
+        answer: "HTML, CSS, and JavaScript"
+    },
+    {
+        question: "Which game engine do I mainly use?",
+        type: "choice",
+        options: ["Godot", "Unity", "Unreal Engine"],
+        answer: "Godot"
+    },
+    {
+        question: "Which database do I list alongside SQL?",
+        type: "typed",
+        answers: ["PostgreSQL", "Postgres"],
+        answer: "PostgreSQL"
+    },
+    {
+        question: "What is the name of my game with three hyphenated words?",
+        type: "typed",
+        answers: ["Tick-Tack-Tread"],
+        answer: "Tick-Tack-Tread"
+    },
+    {
+        question: "Which languages do I list under backend and core languages?",
+        type: "choice",
+        options: ["Python and Golang", "Java and Ruby", "C# and Swift"],
+        answer: "Python and Golang"
+    },
+    {
+        question: "Which code editor do I use?",
+        type: "typed",
+        answers: ["Visual Studio Code", "VS Code"],
+        answer: "Visual Studio Code"
+    },
+    {
+        question: "Which terminal setup do I use?",
+        type: "choice",
+        options: ["WSL", "PowerShell", "Command Prompt"],
+        answer: "WSL"
+    }
+];
 
 welcomeScreen.hidden = false;
 siteContent.inert = true;
+
+let questionIndex = 0;
 
 function skipWelcome() {
     welcomeScreen.hidden = true;
     siteContent.inert = false;
 }
 
+function showQuestion() {
+    const question = questions[questionIndex];
+    questionNumber.textContent = questionIndex + 1;
+    quizQuestion.textContent = question.question;
+    answerFeedback.textContent = "";
+    nextQuestion.hidden = true;
+    quizAnswers.replaceChildren();
+    quizAnswers.hidden = question.type !== "choice";
+    quizAnswerForm.hidden = question.type !== "typed";
+    typedAnswer.value = "";
+    typedAnswer.disabled = false;
+    quizAnswerForm.querySelector("button").disabled = false;
+
+    if (question.type === "choice") {
+        question.options.forEach((option) => {
+            const button = document.createElement("button");
+            button.className = "welcome-button quiz-answer";
+            button.type = "button";
+            button.textContent = option;
+            button.addEventListener("click", () => checkAnswer(option));
+            quizAnswers.append(button);
+        });
+    }
+}
+
+function checkAnswer(answer) {
+    const question = questions[questionIndex];
+    const answers = question.answers || [question.answer];
+    const isCorrect = answers.some((correctAnswer) =>
+        correctAnswer.toLowerCase().trim() === answer.toLowerCase().trim()
+    );
+
+    answerFeedback.textContent = isCorrect ? "Correct!" : "Not quite!";
+    quizAnswers.querySelectorAll("button").forEach((button) => {
+        button.disabled = true;
+    });
+    typedAnswer.disabled = true;
+    quizAnswerForm.querySelector("button").disabled = true;
+    nextQuestion.textContent = questionIndex === questions.length - 1
+        ? "Done for now"
+        : "Next question";
+    nextQuestion.hidden = false;
+}
+
 document.getElementById("skip-welcome").addEventListener("click", skipWelcome);
-document.getElementById("skip-welcome-game").addEventListener("click", skipWelcome);
 
 document.getElementById("play-game").addEventListener("click", () => {
     welcomeChoice.hidden = true;
-    gameComingSoon.hidden = false;
+    guessGame.hidden = false;
+    questionIndex = 0;
+    showQuestion();
 });
 
 document.getElementById("back-to-welcome").addEventListener("click", () => {
-    gameComingSoon.hidden = true;
+    guessGame.hidden = true;
     welcomeChoice.hidden = false;
+});
+
+quizAnswerForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    checkAnswer(typedAnswer.value);
+});
+
+nextQuestion.addEventListener("click", () => {
+    if (questionIndex === questions.length - 1) {
+        guessGame.hidden = true;
+        welcomeChoice.hidden = false;
+        return;
+    }
+
+    questionIndex++;
+    showQuestion();
 });
 
 const themebutton = document.getElementById("theme-toggle")

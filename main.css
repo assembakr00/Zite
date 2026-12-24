@@ -118,7 +118,37 @@
     background-color: transparent;
 }
 
+.quiz-answers,
+#quiz-answer-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.quiz-answer {
+    width: 100%;
+}
+
+#typed-answer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--background-color);
+    color: var(--text);
+    font: inherit;
+}
+
 .welcome-screen[hidden] {
+    display: none;
+}
+
+#quiz-answer-form[hidden] {
+    display: none;
+}
+
+.quiz-answers[hidden] {
     display: none;
 }
 
