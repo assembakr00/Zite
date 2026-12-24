@@ -4,6 +4,7 @@ const welcomeScreen = document.getElementById("welcome-screen");
 const siteContent = document.getElementById("site-content");
 const welcomeChoice = document.getElementById("welcome-choice");
 const guessGame = document.getElementById("guess-game");
+const quizResult = document.getElementById("quiz-result");
 const quizQuestion = document.getElementById("quiz-question");
 const questionNumber = document.getElementById("question-number");
 const quizAnswers = document.getElementById("quiz-answers");
@@ -32,10 +33,10 @@ const questions = [
         answer: "PostgreSQL"
     },
     {
-        question: "What is the name of my game with three hyphenated words?",
+        question: "What is the 2 hyphenated words i like to use in most of my games?",
         type: "typed",
-        answers: ["Tick-Tack-Tread"],
-        answer: "Tick-Tack-Tread"
+        answers: ["Trust-Me", "Trust Me"],
+        answer: "Trust-Me"
     },
     {
         question: "Which languages do I list under backend and core languages?",
@@ -46,8 +47,8 @@ const questions = [
     {
         question: "Which code editor do I use?",
         type: "typed",
-        answers: ["Visual Studio Code", "VS Code"],
-        answer: "Visual Studio Code"
+        answers: ["Visual Studio Code", "VS Code", "Vscode"],
+        answer: "Vscode"
     },
     {
         question: "Which terminal setup do I use?",
@@ -61,6 +62,7 @@ welcomeScreen.hidden = false;
 siteContent.inert = true;
 
 let questionIndex = 0;
+let correctAnswers = 0;
 
 function skipWelcome() {
     welcomeScreen.hidden = true;
@@ -99,6 +101,10 @@ function checkAnswer(answer) {
         correctAnswer.toLowerCase().trim() === answer.toLowerCase().trim()
     );
 
+    if (isCorrect) {
+        correctAnswers++;
+    }
+
     answerFeedback.textContent = isCorrect ? "Correct!" : "Not quite!";
     quizAnswers.querySelectorAll("button").forEach((button) => {
         button.disabled = true;
@@ -116,7 +122,9 @@ document.getElementById("skip-welcome").addEventListener("click", skipWelcome);
 document.getElementById("play-game").addEventListener("click", () => {
     welcomeChoice.hidden = true;
     guessGame.hidden = false;
+    quizResult.hidden = true;
     questionIndex = 0;
+    correctAnswers = 0;
     showQuestion();
 });
 
@@ -133,12 +141,19 @@ quizAnswerForm.addEventListener("submit", (event) => {
 nextQuestion.addEventListener("click", () => {
     if (questionIndex === questions.length - 1) {
         guessGame.hidden = true;
-        welcomeChoice.hidden = false;
+        quizResult.hidden = false;
+        document.getElementById("quiz-mark").textContent =
+            `You got ${correctAnswers} out of ${questions.length} correct!`;
         return;
     }
 
     questionIndex++;
     showQuestion();
+});
+
+document.getElementById("back-to-welcome-result").addEventListener("click", () => {
+    quizResult.hidden = true;
+    welcomeChoice.hidden = false;
 });
 
 const themebutton = document.getElementById("theme-toggle")
