@@ -8,6 +8,8 @@ const welcomeChoice = document.getElementById("welcome-choice");
 const guessGame = document.getElementById("guess-game");
 const quizResult = document.getElementById("quiz-result");
 const quizQuestion = document.getElementById("quiz-question");
+const hintButton = document.getElementById("hint-button");
+const quizHint = document.getElementById("quiz-hint");
 const questionNumber = document.getElementById("question-number");
 const quizAnswers = document.getElementById("quiz-answers");
 const quizAnswerForm = document.getElementById("quiz-answer-form");
@@ -20,43 +22,50 @@ const questions = [
         question: "Which tools did I use to build this website?",
         type: "choice",
         options: ["HTML, CSS, and JavaScript", "React and Tailwind", "Python and Flask"],
-        answer: "HTML, CSS, and JavaScript"
+        answer: "HTML, CSS, and JavaScript",
+        hint: "One builds the page, one styles it, and one adds interactions."
     },
     {
         question: "Which game engine do I mainly use?",
         type: "choice",
         options: ["Godot", "Unity", "Unreal Engine"],
-        answer: "Godot"
+        answer: "Godot",
+        hint: "It's the game engine listed as my main one."
     },
     {
         question: "Which database do I list alongside SQL?",
         type: "typed",
         answers: ["PostgreSQL", "Postgres"],
-        answer: "PostgreSQL"
+        answer: "PostgreSQL",
+        hint: "Its name starts with “Post”."
     },
     {
         question: "What is the 2 hyphenated words i like to use in most of my games?",
         type: "typed",
         answers: ["Trust-Me", "Trust Me"],
-        answer: "Trust-Me"
+        answer: "Trust-Me",
+        hint: "It starts with “Trust”."
     },
     {
         question: "Which languages do I list under backend and core languages?",
         type: "choice",
         options: ["Python and Golang", "Java and Ruby", "C# and Swift"],
-        answer: "Python and Golang"
+        answer: "Python and Golang",
+        hint: "One is Python; the other is often called Go."
     },
     {
         question: "Which code editor do I use?",
         type: "typed",
         answers: ["Visual Studio Code", "VS Code", "Vscode"],
-        answer: "Vscode"
+        answer: "Vscode",
+        hint: "People often shorten it to VS Code."
     },
     {
         question: "Which terminal setup do I use?",
         type: "choice",
         options: ["WSL", "PowerShell", "Command Prompt"],
-        answer: "WSL"
+        answer: "WSL",
+        hint: "It's a Linux environment that runs on Windows."
     }
 ];
 
@@ -83,6 +92,9 @@ function showQuestion() {
     const question = questions[questionIndex];
     questionNumber.textContent = questionIndex + 1;
     quizQuestion.textContent = question.question;
+    quizHint.textContent = question.hint;
+    quizHint.hidden = true;
+    hintButton.hidden = false;
     answerFeedback.textContent = "";
     nextQuestion.hidden = true;
     quizAnswers.replaceChildren();
@@ -116,6 +128,7 @@ function checkAnswer(answer) {
     }
 
     answerFeedback.textContent = isCorrect ? "Correct!" : "Not quite!";
+    hintButton.hidden = true;
     quizAnswers.querySelectorAll("button").forEach((button) => {
         button.disabled = true;
     });
@@ -126,6 +139,11 @@ function checkAnswer(answer) {
         : "Next question";
     nextQuestion.hidden = false;
 }
+
+hintButton.addEventListener("click", () => {
+    quizHint.hidden = false;
+    hintButton.hidden = true;
+});
 
 document.getElementById("skip-welcome").addEventListener("click", skipWelcome);
 
