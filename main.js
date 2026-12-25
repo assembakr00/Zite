@@ -80,6 +80,17 @@ function skipWelcome() {
     siteContent.inert = false;
 }
 
+function startQuiz() {
+    welcomeScreen.hidden = false;
+    siteContent.inert = true;
+    welcomeChoice.hidden = true;
+    guessGame.hidden = false;
+    quizResult.hidden = true;
+    questionIndex = 0;
+    correctAnswers = 0;
+    showQuestion();
+}
+
 bestProjectsButton.addEventListener("click", () => {
     const showProjects = bestProjectsPage.hidden;
     bestProjectsPage.hidden = !showProjects;
@@ -148,12 +159,7 @@ hintButton.addEventListener("click", () => {
 document.getElementById("skip-welcome").addEventListener("click", skipWelcome);
 
 document.getElementById("play-game").addEventListener("click", () => {
-    welcomeChoice.hidden = true;
-    guessGame.hidden = false;
-    quizResult.hidden = true;
-    questionIndex = 0;
-    correctAnswers = 0;
-    showQuestion();
+    startQuiz();
 });
 
 document.getElementById("back-to-welcome").addEventListener("click", () => {
@@ -182,6 +188,11 @@ nextQuestion.addEventListener("click", () => {
 document.getElementById("back-to-welcome-result").addEventListener("click", () => {
     quizResult.hidden = true;
     welcomeChoice.hidden = false;
+});
+
+document.getElementById("replay-game-link").addEventListener("click", (event) => {
+    event.preventDefault();
+    startQuiz();
 });
 
 const themebutton = document.getElementById("theme-toggle")

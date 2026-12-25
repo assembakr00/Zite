@@ -342,10 +342,13 @@ a:focus-visible {
 }
 
 .best-projects-page {
-    display: grid;
+    display: block;
     min-height: calc(100vh - 40px);
-    margin: 0;
-    place-items: center;
+    padding: 30px 20px;
+}
+
+.best-projects-page > h1 {
+    text-align: center;
 }
 
 .best-projects-page[hidden] {
